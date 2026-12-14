@@ -23,6 +23,6 @@ components/
 
 ## Before launch
 
-- **Photography:** images are Unsplash stock placeholders set in `lib/content.ts`. Replace them with Jenfel's own field photos (farmer harvest for the hero, drying beds, Jebena Buna ceremony, sesame/pulses, Rahel Minda portrait).
+- **Photography:** photos live in `public/images/` and are currently Unsplash stock placeholders. Replace a file and keep its name to swap a photo. [public/images/README.md](public/images/README.md) lists which file appears where and the best shape for each.
 - **Inquiry form:** the pre-order drawer has no backend; on submit it opens the visitor's mail app addressed to `info@jenfeltrading.com`. Swap `submit` in `components/layout/PreorderDrawer.tsx` for an API route or form service to capture leads directly.
 - Fonts are self-hosted via Fontsource (Playfair Display + Plus Jakarta Sans), so no Google Fonts request is made at build or runtime.

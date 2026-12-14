@@ -12,7 +12,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 export function Founder() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
+  const imgY = useTransform(scrollYProgress, [0, 1], ["-3%", "3%"]);
   const quoteX = useTransform(scrollYProgress, [0, 1], ["6%", "-6%"]);
 
   return (
@@ -20,11 +20,19 @@ export function Founder() {
       <div className="container-x grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SectionLabel index="03">Our Story</SectionLabel>
-          <div className="relative mt-10 aspect-[4/5] overflow-hidden rounded-[32px] border border-husk">
-            <motion.div style={{ y: imgY }} className="absolute inset-[-12%]">
-              <Image src={images.founder} alt="Coffee roasting at origin" fill sizes="(max-width:1024px) 100vw, 40vw" className="object-cover" />
+          <div className="relative mt-10 aspect-[4/5] overflow-hidden rounded-[32px] border border-husk bg-gradient-to-b from-[#2A2119] via-obsidian to-espresso">
+            {/* warm backlight behind the cut-out portrait */}
+            <div aria-hidden className="absolute left-1/2 top-[18%] h-[70%] w-[90%] -translate-x-1/2 rounded-full bg-gold/20 blur-[80px]" />
+            <motion.div style={{ y: imgY }} className="absolute inset-x-0 -bottom-[4%] top-[4%]">
+              <Image
+                src={images.founder}
+                alt="Rahel Minda, founder and general manager of Jenfel Trading, at her desk"
+                fill
+                sizes="(max-width:1024px) 100vw, 40vw"
+                className="origin-[62%_100%] scale-[1.25] object-contain object-bottom"
+              />
             </motion.div>
-            <div className="absolute inset-0 bg-gradient-to-t from-espresso via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/10 to-transparent" />
             <div className="glass-strong absolute bottom-5 left-5 right-5 rounded-2xl p-5">
               <p className="eyebrow">Founder & General Manager</p>
               <p className="display mt-1 text-3xl">

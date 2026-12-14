@@ -1,18 +1,17 @@
 /**
  * All copy and imagery lives here so the sections stay purely presentational.
- * Images are Unsplash stock placeholders — swap in Jenfel's own field photography
- * (especially the hero harvest shot) by replacing the URLs below.
+ * Photos live in public/images/ — replace a file there (keep its name) to swap a photo.
+ * See public/images/README.md for which file appears where.
  */
 
-const u = (id: string, w = 1600) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&q=80&w=${w}`;
+const img = (name: string) => `/images/${name}.jpg`;
 
 export const images = {
-  heroMain: u("photo-1524350876685-274059332603", 1400),
-  heroTeff: u("photo-1574323347407-f5e1ad6d020b", 600),
-  heroOilseeds: u("photo-1500937386664-56d1dfef3854", 600),
-  founder: u("photo-1511537190424-bbbab87ac5eb", 1400),
-  exportDesk: u("photo-1447933601403-0c6688de566e", 2000),
+  heroMain: img("hero-main"),
+  heroTeff: img("hero-teff"),
+  heroOilseeds: img("hero-oilseeds"),
+  founder: "/images/jenfel_trading_ceo_rahel_minda.png",
+  exportDesk: img("export-desk"),
 };
 
 export const nav = [
@@ -47,7 +46,7 @@ export const originChapters = [
     title: "High-Altitude Terrains",
     kicker: "2,100m+ microclimates",
     body: "Cherries ripen slowly on volcanic slopes above 2,100 metres, where cool nights and equatorial sun build the dense, sugar-rich beans that define Ethiopian Arabica.",
-    image: u("photo-1500964757637-c85e8a162699"),
+    image: img("origin-1-highlands"),
     caption: "Southern highlands · Gedeo Zone",
   },
   {
@@ -55,7 +54,7 @@ export const originChapters = [
     title: "Traditional Processing",
     kicker: "Natural & honey processes",
     body: "Whole cherries dry for weeks on raised African beds, hand-turned through the day. The slow ferment preserves sweet berry and jasmine notes that machines strip away.",
-    image: u("photo-1447933601403-0c6688de566e"),
+    image: img("origin-2-processing"),
     caption: "Raised drying beds · 18–24 days",
   },
   {
@@ -63,7 +62,7 @@ export const originChapters = [
     title: "Unrivaled Flavor Profiles",
     kicker: "Citrus · lavender · wine",
     body: "Bright bergamot and lavender from Yirgacheffe, tea-like clarity from Sidamo, and the blueberry-wine depth of a sun-dried Harrar. Every lot is cupped before it ships.",
-    image: u("photo-1442550528053-c431ecb55509"),
+    image: img("origin-3-flavor"),
     caption: "Cupping table · SCA 85+",
   },
   {
@@ -71,7 +70,7 @@ export const originChapters = [
     title: "Cultural Elegance",
     kicker: "Jebena Buna ceremony",
     body: "In Ethiopia coffee is hospitality: roasted over charcoal, brewed in a clay jebena and served in three rounds. We carry that respect into every export contract.",
-    image: u("photo-1498804103079-a6351b050096"),
+    image: img("origin-4-ceremony"),
     caption: "Abol · Tona · Baraka",
   },
 ];
@@ -106,7 +105,7 @@ export const products: Product[] = [
     title: "Specialty",
     italic: "Coffee",
     blurb: "Washed and natural Arabica from Ethiopia’s most celebrated origins, graded and cupped at source.",
-    image: u("photo-1587734195503-904fca47e0e9", 1400),
+    image: img("product-specialty-coffee"),
     tags: ["Yirgacheffe", "Sidamo", "Harrar", "Djimmah"],
     size: "lg",
     specs: [
@@ -125,7 +124,7 @@ export const products: Product[] = [
     title: "Commercial",
     italic: "Arabica",
     blurb: "Consistent, traceable exchange-grade lots for roasters building year-round blends.",
-    image: u("photo-1580933073521-dc49ac0d4e6a", 1000),
+    image: img("product-commercial-arabica"),
     tags: ["Djimmah", "Limu", "Grade 3–5"],
     size: "sm",
     specs: [
@@ -142,7 +141,7 @@ export const products: Product[] = [
     title: "Ancient",
     italic: "Teff",
     blurb: "Naturally gluten-free ivory and brown teff, as whole grain or stone-milled flour.",
-    image: u("photo-1574323347407-f5e1ad6d020b", 1200),
+    image: img("product-teff"),
     tags: ["Ivory", "Brown", "Flour", "Whole grain"],
     size: "sm",
     specs: [
@@ -159,7 +158,7 @@ export const products: Product[] = [
     title: "Organic Oilseeds",
     italic: "& Pulses",
     blurb: "Humera sesame, niger seed and cleaned pulses for food processors and importers.",
-    image: u("photo-1500937386664-56d1dfef3854", 1200),
+    image: img("product-oilseeds"),
     tags: ["Sesame", "Niger seed", "Chickpeas", "Lentils", "Horse beans"],
     size: "wide",
     specs: [
@@ -184,7 +183,7 @@ export const sustainability = [
     title: "Empowering Ethiopian Women",
     short: "Women-led harvesting & processing",
     body: "Women carry most of the picking and sorting work in Ethiopian coffee. We prioritise women-led washing stations and sorting crews, with premiums paid directly to them and training in quality grading.",
-    image: u("photo-1625246333195-78d9c38ad449", 1200),
+    image: img("sustain-1-women"),
     points: ["Women-led sorting crews", "Direct premium payments", "Quality-grading training"],
   },
   {
@@ -192,7 +191,7 @@ export const sustainability = [
     title: "Fair Trade Partnerships",
     short: "Direct-to-farm premiums",
     body: "By buying from cooperatives and unions rather than layered intermediaries, more of every contract reaches the household that grew it — and buyers know exactly whose lot they are roasting.",
-    image: u("photo-1495474472287-4d71bcdd2085", 1200),
+    image: img("sustain-2-fair-trade"),
     points: ["Cooperative contracts", "Transparent price build-up", "Multi-season relationships"],
   },
   {
@@ -200,7 +199,7 @@ export const sustainability = [
     title: "Environmental Stewardship",
     short: "Biodiversity, water, organic",
     body: "Shade-grown forest coffee protects native canopy and soil. We favour stations that recycle wash water and growers who farm without synthetic inputs.",
-    image: u("photo-1523348837708-15d4a09cfac2", 1200),
+    image: img("sustain-3-environment"),
     points: ["Biodiversity corridors", "Wash-water recycling", "Organic practices"],
   },
 ];

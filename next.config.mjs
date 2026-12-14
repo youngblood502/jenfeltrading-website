@@ -1,10 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  images: {
-    // Unsplash already serves resized, compressed variants through URL params.
-    unoptimized: true,
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
-  },
+  // Photos are local files in public/images, so Next resizes and compresses them per device.
+  images: { formats: ["image/avif", "image/webp"] },
 };
 export default nextConfig;
